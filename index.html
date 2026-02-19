@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKUNIKA | The Structural Overlay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Inter:wght@400;900&family=Bebas+Neue&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --army-green: #2E3B23;
+            --brass: #C5A059;
+            --system-blue: #00E5FF;
+            --carbon: #020203;
+        }
+        body {
+            background-color: var(--carbon);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .serif { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+        .monolith { font-family: 'Bebas Neue', sans-serif; line-height: 0.85; letter-spacing: -0.02em; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* HERO BACKGROUNDS */
+        .hero-architected {
+            background: linear-gradient(rgba(46, 59, 35, 0.75), rgba(10, 10, 10, 1)), 
+                        url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-choking {
+            background: linear-gradient(rgba(2, 2, 3, 0.8), rgba(46, 59, 35, 0.3), rgba(2, 2, 3, 1)), 
+                        url('https://images.unsplash.com/photo-1545147029-707331abb9d5?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* DATA BOX */
+        .impact-box {
+            background: rgba(46, 59, 35, 0.15);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+        }
+
+        /* SCANNING ANIMATION */
+        .scanning-line {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--system-blue), transparent);
+            position: absolute;
+            left: 0;
+            animation: scan 5s linear infinite;
+            z-index: 5;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 0.4; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .pulse-node {
+            width: 6px;
+            height: 6px;
+            background: var(--system-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--system-blue);
+            display: inline-block;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        .glass-nav {
+            background: rgba(2, 2, 3, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .section-padding { padding: 10vw 8%; }
+        
+        .horizontal-snap {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        .horizontal-snap::-webkit-scrollbar { display: none; }
+        .snap-item {
+            min-width: 85%;
+            scroll-snap-align: center;
+            margin-right: 2rem;
+            position: relative;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .glimpse-frame {
+            border-left: 1px solid var(--brass);
+            overflow: hidden;
+            position: relative;
+        }
+        .glimpse-img {
+            filter: grayscale(100%) contrast(1.1) brightness(0.8);
+            transition: 0.8s ease;
+        }
+        .glimpse-img:hover { filter: grayscale(0%) brightness(1); transform: scale(1.03); }
+
+        /* NEW LAYOUT UTILITIES FOR PAGE 4 */
+        .sovereign-block {
+            background: #ffffff;
+            color: #000000;
+            padding: 5rem;
+            border-left: 20px solid var(--army-green);
+            z-index: 10;
+            position: relative;
+            box-shadow: 50px 0 100px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass-nav px-10 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-6 h-6 bg-emerald-900 border border-brass"></div>
+            <span class="monolith text-3xl tracking-widest text-white">MAKUNIKA</span>
+        </div>
+        <div class="hidden lg:flex gap-10 mono text-[10px] uppercase tracking-[0.4em] text-zinc-500">
+            <a href="#hero" class="hover:text-brass transition-all">Mandate</a>
+            <a href="#about" class="hover:text-brass transition-all">About</a>
+            <a href="#tension" class="hover:text-brass transition-all">Crisis</a>
+            <a href="#correction" class="hover:text-brass transition-all">Solution</a>
+            <a href="#grid" class="hover:text-system-blue transition-all">Grid</a>
+        </div>
+        <button class="bg-emerald-950 border border-brass text-brass px-8 py-2 mono text-[10px] uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+            Institutional Portal
+        </button>
+    </nav>
+
+    <!-- PAGE 1: THE MANDATE -->
+    <section id="hero" class="hero-architected min-h-screen flex flex-col justify-center px-10 relative">
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-[1px] bg-brass"></div>
+                <span class="mono text-brass text-xs uppercase tracking-[0.5em]">System Deployment Active</span>
+            </div>
+            <h1 class="monolith text-[15vw] lg:text-[12vw]">
+                AFRICA'S <br> <span class="text-white/40">MOVEMENT</span> <br> ARCHITECTED.
+            </h1>
+            <p class="max-w-2xl text-xl md:text-2xl text-zinc-300 mt-10 font-light leading-snug italic serif">
+                "We are building what will power the next decade of African mobility. It is not an experiment. It is inevitable."
+            </p>
+        </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT US -->
+    <section id="about" class="section-padding bg-zinc-950 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div class="space-y-12">
+                <div class="border-l-4 border-emerald-900 pl-8">
+                    <span class="mono text-emerald-700 text-xs uppercase tracking-widest">Vision</span>
+                    <h2 class="monolith text-5xl mt-4 uppercase">The Central OS.</h2>
+                    <p class="text-zinc-400 mt-6 serif text-2xl italic leading-snug">"To become the central operating system of African urban mobility—decoupling the continent's movement from fossil fuels through engineered efficiency."</p>
+                </div>
+                <div class="border-l-4 border-zinc-800 pl-8">
+                    <span class="mono text-zinc-500 text-xs uppercase tracking-widest">Mission</span>
+                    <h2 class="monolith text-5xl mt-4 uppercase">Maximizing Asset Yield.</h2>
+                    <p class="text-zinc-400 mt-6 serif text-2xl italic leading-snug">"We engineer high-frequency ecosystems that maximize asset yield for owners, dignity for commuters, and income for chauffeurs."</p>
+                </div>
+            </div>
+            <div class="bg-[#1a2315] p-12 border border-emerald-900/30 flex flex-col justify-center relative">
+                <div class="pulse-node absolute top-10 right-10"></div>
+                <h3 class="monolith text-4xl mb-6 text-brass uppercase">THE SYSTEMIC REALITY</h3>
+                <p class="text-white/70 leading-relaxed text-lg font-light italic">
+                    Africa does not need more experimental startups. It needs infrastructure that works as predictably as a power utility. That is what Makunika delivers.
+                </p>
+                <div class="mt-12 flex gap-8">
+                    <div class="h-[1px] w-20 bg-brass"></div>
+                    <span class="mono text-[10px] text-zinc-500 uppercase tracking-widest">Infrastructure Protocol</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: THE TENSION -->
+    <section id="tension" class="hero-choking min-h-screen flex flex-col justify-center px-10 relative">
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+            <h2 class="serif text-4xl md:text-5xl text-zinc-400 mb-6">The city is breathing...</h2>
+            <h1 class="monolith text-[15vw] lg:text-[13vw]">
+                BUT IT IS <br> <span class="text-zinc-600">CHOKING.</span>
+            </h1>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mt-12 items-start">
+                <div class="lg:col-span-7">
+                    <p class="text-xl md:text-2xl text-zinc-300 font-light leading-relaxed max-w-2xl">
+                        East African cities are exploding. But the arteries of movement are clogged. Informal chaos, unsafe travel, and a cloud of carbon that halts productivity.
+                    </p>
+                </div>
+                
+                <div class="lg:col-span-5">
+                    <div class="impact-box">
+                        <div class="mono text-[10px] uppercase text-zinc-500 mb-8 tracking-[0.3em] border-b border-white/5 pb-2">Macro Impact Analysis</div>
+                        <div class="space-y-8">
+                            <div class="flex justify-between items-end border-b border-white/5 pb-2">
+                                <span class="mono text-[10px] uppercase text-zinc-400">Productivity Loss</span>
+                                <span class="monolith text-4xl text-brass">SEVERE</span>
+                            </div>
+                            <div class="flex justify-between items-end border-b border-white/5 pb-2">
+                                <span class="mono text-[10px] uppercase text-zinc-400">Revenue Leakage</span>
+                                <span class="monolith text-4xl text-brass">30% +</span>
+                            </div>
+                            <div class="flex justify-between items-end border-b border-white/5 pb-2">
+                                <span class="mono text-[10px] uppercase text-zinc-400">Environmental Risk</span>
+                                <span class="monolith text-4xl text-brass">HIGH</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: THE CORRECTION IS INFRASTRUCTURE (NEW ASYMMETRIC LAYOUT) -->
+    <section id="correction" class="min-h-screen flex items-center relative bg-zinc-100 overflow-hidden py-20 lg:py-0">
+        <!-- BACKGROUND IMAGE LAYER (BLEEDS RIGHT) -->
+        <div class="absolute right-0 top-0 w-full lg:w-3/5 h-full opacity-30 lg:opacity-100">
+             <img src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover grayscale" alt="Sovereign Urban Infrastructure Correction">
+        </div>
+
+        <div class="container mx-auto px-10 relative z-20">
+            <div class="max-w-2xl">
+                <!-- NEW STRUCTURAL BLOCK DESIGN -->
+                <div class="sovereign-block">
+                    <h2 class="serif text-6xl mb-8 leading-tight">The Correction is <br>Infrastructure.</h2>
+                    <p class="text-2xl font-light text-zinc-800 leading-snug mb-10">
+                        We do not build apps. We architect systems. Makunika is the "Light" that urbanizes mobility, turning informal friction into mathematical flow.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <div class="h-[1px] w-24 bg-emerald-900"></div>
+                        <span class="mono text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Sovereign Urban Infrastructure Correction</span>
+                    </div>
+                    <!-- Technical ID floating in block -->
+                    <div class="absolute top-6 right-8 mono text-[10px] text-zinc-300">REF: SYSTEMIC CORRECTION 01</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: THE GRID -->
+    <section id="grid" class="section-padding bg-black relative overflow-hidden">
+        <div class="scanning-line"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-20">
+                <div class="max-w-3xl">
+                    <span class="mono text-system-blue text-xs uppercase tracking-[0.5em] mb-6 block">Protocol Layer</span>
+                    <h2 class="monolith text-[10vw] text-white">THE <span class="text-system-blue">GRID.</span></h2>
+                    <p class="serif text-3xl text-zinc-400 mt-8 leading-snug">
+                        "The architecture of continental certainty. We are replacing informal friction with a synchronized utility of movement."
+                    </p>
+                </div>
+                <div class="pb-4">
+                    <div class="flex items-center gap-3 text-[10px] mono text-system-blue uppercase">
+                        <span class="pulse-node"></span> Live Network Synchronization
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-[500px] w-full bg-zinc-900 border border-white/5 relative flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                <div class="z-10 text-center px-4">
+                    <div class="serif text-4xl mb-4 italic text-white uppercase tracking-tight">The Sovereign OS.</div>
+                    <p class="mono text-[10px] text-zinc-500 uppercase tracking-widest">Converting high-frequency chaos into manufacturing-grade order.</p>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="w-96 h-96 border border-system-blue/10 rounded-full animate-ping"></div>
+                    <div class="w-[1px] h-full bg-system-blue/10 absolute left-1/2"></div>
+                    <div class="h-[1px] w-full bg-system-blue/10 absolute top-1/2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 6: SYSTEMIC BENEFITS -->
+    <section id="benefits" class="section-padding">
+        <div class="max-w-7xl mx-auto mb-20 text-center">
+            <h2 class="monolith text-6xl text-white uppercase tracking-tight">SYSTEMIC <span class="text-brass">BENEFITS.</span></h2>
+            <p class="mono text-zinc-500 text-xs mt-4 uppercase tracking-[0.3em]">Outcomes for Corporate Clients & Organizations</p>
+        </div>
+        <div class="horizontal-snap">
+            <div class="snap-item p-16">
+                <span class="mono text-brass uppercase tracking-[0.3em] mb-8 block">Yield Security</span>
+                <h3 class="monolith text-7xl mb-6 text-white uppercase">Eliminate <br> Revenue Leakage</h3>
+                <p class="text-zinc-400 text-xl max-w-xl leading-relaxed">
+                    Corporate clients achieve absolute billing transparency and financial integrity. Our system ensures every watt of energy and every cent of revenue is accounted for, removing the risk of informal theft or energy waste.
+                </p>
+                <div class="mt-8 pt-8 border-t border-white/5 mono text-[10px] text-brass uppercase tracking-widest">Target: Financial Optimization</div>
+            </div>
+            <div class="snap-item p-16">
+                <span class="mono text-brass uppercase tracking-[0.3em] mb-8 block">Strategic Capital</span>
+                <h3 class="monolith text-7xl mb-6 text-white uppercase">Advanced Asset <br> Modernization</h3>
+                <p class="text-zinc-400 text-xl max-w-xl leading-relaxed">
+                    Organizations gain manufacturing-grade fleet security. By transforming existing high-frequency vehicles into high-performance electric assets, we provide a sustainable infrastructure solution at a fraction of the cost of new procurement.
+                </p>
+                <div class="mt-8 pt-8 border-t border-white/5 mono text-[10px] text-brass uppercase tracking-widest">Target: Capital Efficiency</div>
+            </div>
+            <div class="snap-item p-16">
+                <span class="mono text-brass uppercase tracking-[0.3em] mb-8 block">Network Reliability</span>
+                <h3 class="monolith text-7xl mb-6 text-white uppercase">Guaranteed <br> Workforce Flow</h3>
+                <p class="text-zinc-400 text-xl max-w-xl leading-relaxed">
+                    Institutional clients replace city-wide congestion with guaranteed transit flow. We ensure employee movement is synchronized and predictable, eliminating productivity losses caused by unreliable transit systems and urban friction.
+                </p>
+                <div class="mt-8 pt-8 border-t border-white/5 mono text-[10px] text-brass uppercase tracking-widest">Target: Operational Certainty</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 7: MANUFACTURING PROOF -->
+    <section id="hardware-evidence" class="section-padding border-y border-white/5 bg-zinc-950">
+        <div class="max-w-7xl mx-auto text-center">
+            <span class="mono text-brass text-xs uppercase tracking-[0.5em] mb-6 block">Industrial Verification</span>
+            <h2 class="monolith text-8xl mb-20 uppercase">Manufacturing <span class="text-brass">Proof.</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="space-y-6">
+                    <div class="glimpse-frame aspect-square">
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=800" class="glimpse-img w-full h-full object-cover" alt="Industrial robotic assembly">
+                    </div>
+                    <div class="mono text-[10px] text-zinc-500 uppercase tracking-widest text-center">Scale: Industrial Might</div>
+                    <p class="text-xs text-zinc-400 max-w-xs mx-auto">Engineered for high-volume conversion. Our facilities translate technical vision into tangible manufacturing output at a continental scale.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="glimpse-frame aspect-square">
+                        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=800" class="glimpse-img w-full h-full object-cover" alt="Electric vehicle power components">
+                    </div>
+                    <div class="mono text-[10px] text-zinc-500 uppercase tracking-widest text-center">Logic: Proprietary EV Core</div>
+                    <p class="text-xs text-zinc-400 max-w-xs mx-auto">Proprietary electric conversion technology breathing green life into existing urban assets with surgical precision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 8: ALIGNMENT -->
+    <footer class="section-padding bg-white text-black border-t-[20px] border-emerald-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div>
+                    <h1 class="monolith text-[10vw] mb-8 leading-none">THE FUTURE <br>IS NOT <br>NEGOTIABLE.</h1>
+                    <p class="serif text-3xl text-zinc-500">Governments seek order. <br>Investors seek yield. <br>Africa seeks movement.</p>
+                </div>
+                <div class="flex flex-col justify-center space-y-6">
+                    <button class="w-full py-8 bg-black text-white monolith text-5xl hover:bg-emerald-900 transition-all uppercase">Align with Us</button>
+                    <div class="flex gap-4">
+                        <button class="flex-1 py-4 border border-zinc-200 mono text-[10px] font-bold uppercase tracking-widest hover:bg-zinc-100">Institutional Briefing</button>
+                        <button class="flex-1 py-4 border border-zinc-200 mono text-[10px] font-bold uppercase tracking-widest hover:bg-zinc-100">Fleet Ops</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-40 pt-10 border-t border-zinc-200 flex flex-col md:flex-row justify-between items-center mono text-[10px] uppercase text-zinc-400">
+                <span>© 2024 Makunika Infrastructure</span>
+                <span>System Status: Synchronized // Active</span>
+                <span>East African Hub // Kampala</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
